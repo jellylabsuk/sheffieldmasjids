@@ -16,7 +16,7 @@ export async function GET() {
     return NextResponse.json(snap.data());
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to fetch prayer times" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to fetch prayer times", err }, { status: 500 });
   }
 }
 
@@ -29,6 +29,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Prayer times saved successfully" });
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to save prayer times" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to save prayer times", err }, { status: 500 });
   }
 }

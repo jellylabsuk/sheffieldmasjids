@@ -1,28 +1,20 @@
-
 "use client";
-// import { Navigation } from "@/components/Navigation";
 import { HeroCard } from "./components/HeroCard";
 import { PrayerTimes } from "./components/PrayerTimes";
-// import { MonthlyCalendar } from "@/components/MonthlyCalendar";
-// import { DonateBanner } from "@/components/DonateBanner";
-// import { ServicesSection } from "@/components/ServicesSection";
-// import { WelcomeSection } from "@/components/WelcomeSection";
-// import { EventsSection } from "@/components/EventsSection";
-import img from "../assets/hero-bg.png";
+import HeaderNew from "./components/headerNew";
 import { useEffect, useState } from "react";
-import axios from "axios";
 
-function useIsLgScreen() {
-  const [isLg, setIsLg] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    setIsLg(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsLg(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return isLg;
-}
+// function useIsLgScreen() {
+//   const [isLg, setIsLg] = useState(false);
+//   useEffect(() => {
+//     const mq = window.matchMedia("(min-width: 1024px)");
+//     setIsLg(mq.matches);
+//     const handler = (e: MediaQueryListEvent) => setIsLg(e.matches);
+//     mq.addEventListener("change", handler);
+//     return () => mq.removeEventListener("change", handler);
+//   }, []);
+//   return isLg;
+// }
 
 const Index = () => {
   function getTodayTime(time: string) {
@@ -49,7 +41,8 @@ const Index = () => {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  const [announcement, setAnnouncement] = useState<string>("");
+  const [showAnnouncement, setShowAnnouncement] = useState(false);
   // Arabic names lookup
   const arabicMap: Record<string, string> = {
     Fajr: "الفجر",
@@ -66,7 +59,7 @@ const Index = () => {
 
 
 
-  const isLg = useIsLgScreen();
+  // const isLg = useIsLgScreen();
   useEffect(() => {
     async function fetchPrayerTimes() {
       try {
@@ -85,6 +78,9 @@ const Index = () => {
           { name: "Isha", adhan: formatAdhan(raw.isha), iqamah: formatAdhan(raw.isha_Iqamah) },
           { name: "Jumma", adhan: formatAdhan(raw.jumma1), secondAdhan: formatAdhan(raw.jumma2) },
         ];
+
+       setAnnouncement(raw?.announcement);
+       setShowAnnouncement(true);
 
         const prayers = base.filter(p => typeof p.adhan === "string");
 
@@ -120,19 +116,28 @@ const Index = () => {
       min-h-screen
       bg-[#3a3434d7]
       lg:bg-[#ffffffd7]
+      bg-[url('/assets/hero-bg.png')]
+      bg-cover
+      bg-center
     `}
-      style={
-        isLg
-          ? {} // no background image on lg and up
-          : {
-            backgroundImage: `url('/assets/hero-bg.png')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }
-      }
+      // style={
+      //   isLg
+      //     ? {} // no background image on lg and up
+      //     : {
+      //       backgroundImage: `url('/assets/hero-bg.png')`,
+      //       backgroundSize: "cover",
+      //       backgroundPosition: "center",
+      //     }
+      // }
     >
       {/* <Navigation /> */}
+      {showAnnouncement && announcement && (
+       
+          <HeaderNew text={announcement} />
+       
+      )}
       <main className="container mx-auto px-4 py-8 max-w-[600px]">
+       
         <HeroCard nextPrayer={nextPrayer} nextPrayerTime={nextPrayerTime} />
         <PrayerTimes data={data} />
       </main>
